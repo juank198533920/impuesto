@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detectives Tributarios</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f0f8ff; }
+        h1 { color: #2c3e50; }
+        .board { display: flex; flex-wrap: wrap; justify-content: center; margin: 20px; }
+        .cell { width: 150px; height: 100px; margin: 5px; background-color: #3498db; color: white; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+        .question-box { margin-top: 20px; padding: 15px; background-color: #ecf0f1; border-radius: 10px; width: 60%; margin-left: auto; margin-right: auto; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>🎲 Detectives Tributarios</h1>
+    <div class="board" id="board"></div>
+    <div class="question-box" id="questionBox">
+        <p id="turnInfo"></p>
+        <p id="question"></p>
+        <button onclick="nextTurn()">Siguiente turno</button>
+    </div>
+
+    <script>
+        const categories = {
+            "Sujeto activo": [
+                "¿Quién es el encargado de recaudar impuestos en Colombia?",
+                "¿Qué entidad representa al sujeto activo en un impuesto?"
+            ],
+            "Sujeto pasivo": [
+                "¿Quién está obligado a pagar el impuesto?",
+                "¿Qué nombre recibe la persona que debe cumplir con la obligación tributaria?"
+            ],
+            "Hecho generador": [
+                "¿Qué evento da origen a la obligación tributaria?",
+                "¿Comprar un producto genera qué tipo de hecho tributario?"
+            ],
+            "Base gravable": [
+                "¿Sobre qué valor se calcula el impuesto?",
+                "¿Qué representa la base gravable en un impuesto?"
+            ],
+            "Tarifa": [
+                "¿Qué porcentaje se aplica sobre la base gravable?",
+                "¿Qué tipo de tarifa aumenta según el ingreso del contribuyente?"
+            ],
+            "Cuota tributaria": [
+                "¿Qué se obtiene al multiplicar la base gravable por la tarifa?",
+                "¿Cómo se llama el monto final que se debe pagar?"
+            ],
+            "Periodo fiscal": [
+                "¿Durante qué tiempo se mide el hecho generador?",
+                "¿Qué nombre recibe el intervalo de tiempo para calcular impuestos?"
+            ],
+            "Lugar de aplicación": [
+                "¿Dónde se debe pagar el impuesto?",
+                "¿Qué determina el lugar de aplicación del impuesto?"
+            ]
+        };
+
+        const board = Object.keys(categories);
+        const boardDiv = document.getElementById("board");
+        board.forEach(cat => {
+            const cell = document.createElement("div");
+            cell.className = "cell";
+            cell.textContent = cat;
+            boardDiv.appendChild(cell);
+        });
+
+        const players = ["Equipo A", "Equipo B"];
+        const positions = [0, 0];
+        let turn = 0;
+
+        function nextTurn() {
+            const currentPlayer = players[turn % 2];
+            const roll = Math.floor(Math.random() * 3) + 1;
+            const playerIndex = turn % 2;
+            positions[playerIndex] = Math.min(positions[playerIndex] + roll, board.length - 1);
+            const category = board[positions[playerIndex]];
+            const questions = categories[category];
+            const question = questions[Math.floor(Math.random() * questions.length)];
+
+            document.getElementById("turnInfo").textContent = `${currentPlayer} avanza ${roll} casillas y cae en '${category}'.`;
+            document.getElementById("question").textContent = `Pregunta: ${question}`;
+
+            turn++;
+        }
+
+        nextTurn();
+    </script>
+</body>
+</html>
